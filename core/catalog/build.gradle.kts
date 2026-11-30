@@ -13,7 +13,7 @@ android {
         minSdk = 26
         // The Firebase Storage bucket that holds the online catalog and music, for example
         // "new-journey-1234.firebasestorage.app". Empty = use only the music bundled in the app.
-        buildConfigField("String", "CONTENT_BUCKET", "\"\"")
+        buildConfigField("String", "CONTENT_BUCKET", "\"new-journey-b935c.firebasestorage.app\"")
     }
     buildFeatures { buildConfig = true }
     compileOptions {

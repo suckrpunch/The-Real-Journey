@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "categories": [
     {
       "id": "chakras",
@@ -271,7 +271,7 @@
       "category": "sleep",
       "subcategory": "deep-sleep",
       "durationMs": 266402,
-      "audio": "audio/sleep/deep-sleep-drifter.m4a",
+      "audio": "asset:///audio/sleep/deep-sleep-drifter.m4a",
       "tier": "free",
       "loop": {
         "inMs": 46000,
@@ -285,7 +285,7 @@
       "category": "sleep",
       "subcategory": "deep-sleep",
       "durationMs": 470505,
-      "audio": "audio/sleep/sleeping-panda-dream.m4a",
+      "audio": "asset:///audio/sleep/sleeping-panda-dream.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 18500,
@@ -299,7 +299,7 @@
       "category": "sleep",
       "subcategory": "before-bed",
       "durationMs": 175775,
-      "audio": "audio/sleep/partical-heaven-zone.m4a",
+      "audio": "asset:///audio/sleep/partical-heaven-zone.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 11000,
@@ -313,7 +313,7 @@
       "category": "sleep",
       "subcategory": "night-meditation",
       "durationMs": 207423,
-      "audio": "audio/sleep/pluto-planet-calmth.m4a",
+      "audio": "asset:///audio/sleep/pluto-planet-calmth.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 20000,
@@ -327,7 +327,7 @@
       "category": "sleep",
       "subcategory": "night-meditation",
       "durationMs": 334481,
-      "audio": "audio/sleep/universe-calling-home.m4a",
+      "audio": "asset:///audio/sleep/universe-calling-home.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 4500,
@@ -341,7 +341,7 @@
       "category": "relaxation",
       "subcategory": "inner-peace",
       "durationMs": 172919,
-      "audio": "audio/relaxation/relaxed-calm-mind.m4a",
+      "audio": "asset:///audio/relaxation/relaxed-calm-mind.m4a",
       "tier": "free",
       "loop": {
         "inMs": 8500,
@@ -355,7 +355,7 @@
       "category": "relaxation",
       "subcategory": "stress",
       "durationMs": 199877,
-      "audio": "audio/relaxation/lay-back-and-chill.m4a",
+      "audio": "asset:///audio/relaxation/lay-back-and-chill.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 8000,
@@ -369,7 +369,7 @@
       "category": "relaxation",
       "subcategory": "stress",
       "durationMs": 188035,
-      "audio": "audio/relaxation/sleep-on-the-keys.m4a",
+      "audio": "asset:///audio/relaxation/sleep-on-the-keys.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 10500,
@@ -383,7 +383,7 @@
       "category": "relaxation",
       "subcategory": "anxiety",
       "durationMs": 234261,
-      "audio": "audio/relaxation/will-be-right-with-you.m4a",
+      "audio": "asset:///audio/relaxation/will-be-right-with-you.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 38500,
@@ -397,7 +397,7 @@
       "category": "relaxation",
       "subcategory": "emotional-release",
       "durationMs": 118770,
-      "audio": "audio/relaxation/vibe-says-it-all.m4a",
+      "audio": "asset:///audio/relaxation/vibe-says-it-all.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 12000,
@@ -411,7 +411,7 @@
       "category": "focus",
       "subcategory": "concentration",
       "durationMs": 176053,
-      "audio": "audio/focus/study-with-me.m4a",
+      "audio": "asset:///audio/focus/study-with-me.m4a",
       "tier": "free",
       "loop": {
         "inMs": 10500,
@@ -425,7 +425,7 @@
       "category": "focus",
       "subcategory": "concentration",
       "durationMs": 166045,
-      "audio": "audio/focus/eyes-on-the-road.m4a",
+      "audio": "asset:///audio/focus/eyes-on-the-road.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 42500,
@@ -439,7 +439,7 @@
       "category": "focus",
       "subcategory": "deep-focus",
       "durationMs": 442895,
-      "audio": "audio/focus/delta-for-your-brain-waves.m4a",
+      "audio": "asset:///audio/focus/delta-for-your-brain-waves.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 11500,
@@ -453,7 +453,7 @@
       "category": "focus",
       "subcategory": "clarity",
       "durationMs": 234962,
-      "audio": "audio/focus/relax-my-friend.m4a",
+      "audio": "asset:///audio/focus/relax-my-friend.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 18000,
@@ -467,7 +467,7 @@
       "category": "focus",
       "subcategory": "creative",
       "durationMs": 115588,
-      "audio": "audio/focus/dream-team-vibe.m4a",
+      "audio": "asset:///audio/focus/dream-team-vibe.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 7500,
@@ -481,7 +481,7 @@
       "category": "deep",
       "subcategory": "spiritual",
       "durationMs": 251472,
-      "audio": "audio/deep/come-and-find-me.m4a",
+      "audio": "asset:///audio/deep/come-and-find-me.m4a",
       "tier": "free",
       "loop": {
         "inMs": 81000,
@@ -495,7 +495,7 @@
       "category": "deep",
       "subcategory": "consciousness",
       "durationMs": 427361,
-      "audio": "audio/deep/deep-inside-restoration.m4a",
+      "audio": "asset:///audio/deep/deep-inside-restoration.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 13000,
@@ -509,7 +509,7 @@
       "category": "deep",
       "subcategory": "consciousness",
       "durationMs": 395225,
-      "audio": "audio/deep/positive-alpha.m4a",
+      "audio": "asset:///audio/deep/positive-alpha.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 6000,
@@ -523,7 +523,7 @@
       "category": "deep",
       "subcategory": "exploration",
       "durationMs": 463166,
-      "audio": "audio/deep/void-dancer.m4a",
+      "audio": "asset:///audio/deep/void-dancer.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 15000,
@@ -537,7 +537,7 @@
       "category": "deep",
       "subcategory": "mindfulness",
       "durationMs": 149327,
-      "audio": "audio/deep/focused-on-healing.m4a",
+      "audio": "asset:///audio/deep/focused-on-healing.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 11000,
@@ -551,7 +551,7 @@
       "category": "healing",
       "subcategory": "balance",
       "durationMs": 237029,
-      "audio": "audio/healing/all-is-well.m4a",
+      "audio": "asset:///audio/healing/all-is-well.m4a",
       "tier": "free",
       "loop": {
         "inMs": 24500,
@@ -565,7 +565,7 @@
       "category": "healing",
       "subcategory": "balance",
       "durationMs": 230667,
-      "audio": "audio/healing/soften-your-gaze.m4a",
+      "audio": "asset:///audio/healing/soften-your-gaze.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 16500,
@@ -579,7 +579,7 @@
       "category": "healing",
       "subcategory": "self-love",
       "durationMs": 224583,
-      "audio": "audio/healing/closer-to-self.m4a",
+      "audio": "asset:///audio/healing/closer-to-self.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 56500,
@@ -593,7 +593,7 @@
       "category": "healing",
       "subcategory": "self-love",
       "durationMs": 407114,
-      "audio": "audio/healing/i-am-safe-here.m4a",
+      "audio": "asset:///audio/healing/i-am-safe-here.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 8500,
@@ -607,7 +607,7 @@
       "category": "healing",
       "subcategory": "positive-energy",
       "durationMs": 244111,
-      "audio": "audio/healing/buddas-belly.m4a",
+      "audio": "asset:///audio/healing/buddas-belly.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 23500,
@@ -621,7 +621,7 @@
       "category": "healing",
       "subcategory": "positive-energy",
       "durationMs": 230920,
-      "audio": "audio/healing/nature-is-calling.m4a",
+      "audio": "asset:///audio/healing/nature-is-calling.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 30000,
@@ -635,7 +635,7 @@
       "category": "healing",
       "subcategory": "inner-healing",
       "durationMs": 250496,
-      "audio": "audio/healing/remember-to-heal.m4a",
+      "audio": "asset:///audio/healing/remember-to-heal.m4a",
       "tier": "premium",
       "loop": {
         "inMs": 32500,

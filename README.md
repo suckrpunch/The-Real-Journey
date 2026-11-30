@@ -43,7 +43,7 @@ In Play Console › Monetize › Subscriptions create product `premium` with bas
 ### Music: where it lives and how to add more
 
 - **Today: everything is in the app** (`core/catalog/src/main/assets/`): all 27 tracks (Seven Chakras plus Sleep Momentum, Relaxation Reserve, Focus Point and Deep Journey Essentials) and `catalog/catalog.json`. Everything works offline. The app is about 140 MB.
-- **Ready for online music**: once a Firebase Storage bucket exists, set its name in `core/catalog/build.gradle.kts` (`CONTENT_BUCKET`) and upload `content/catalog/catalog.json` with the audio. The app then fetches the online catalog at start-up (keeping the last copy for offline use), streams online tracks and keeps them in a 500 MB cache. Bundled tracks keep working. `firebase/storage.rules`: everyone can read, nobody can write through the app.
+- **Online music is connected** (bucket `new-journey-b935c.firebasestorage.app`, set in `core/catalog/build.gradle.kts` as `CONTENT_BUCKET`). In the online catalog, songs built into the app point to `asset:///…` so they stay offline; plain `audio/…` paths stream from Storage. Upload `content/catalog/catalog.json` with the audio. The app then fetches the online catalog at start-up (keeping the last copy for offline use), streams online tracks and keeps them in a 500 MB cache. Bundled tracks keep working. `firebase/storage.rules`: everyone can read, nobody can write through the app.
 - While music is bundled, adding tracks needs an app update. Online storage removes that step and keeps the app small; Google Play allows up to about 200 MB for the app download, so online storage is needed before the library grows much further.
 
 **Adding music** (no app update needed once online storage is set up):
