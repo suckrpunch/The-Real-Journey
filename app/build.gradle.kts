@@ -16,8 +16,8 @@ android {
         applicationId = "nl.FrequenC.NewJourney"
         minSdk = 26
         targetSdk = 36
-        versionCode = 66
-        versionName = "0.22.0"
+        versionCode = 67
+        versionName = "0.22.1"
     }
 
     buildTypes {
@@ -29,8 +29,6 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Puts the native libraries' symbol tables in the bundle, so Play can read native crashes.
-            ndk { debugSymbolLevel = "SYMBOL_TABLE" }
         }
     }
 
