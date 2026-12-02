@@ -51,11 +51,29 @@ interface EntitlementRepository {
     suspend fun setPreview(on: Boolean)
 
     /**
-     * Access for Google Play's app reviewers, who cannot buy a subscription. True when this build
-     * has a review code (set in local.properties). The code is given to Google in Play Console only.
+     * True when this build has an access code (both set in local.properties, never on GitHub):
+     * the review code for Google Play's app reviewers (Premium without end), or the tester code
+     * for closed-test testers ([TESTER_DAYS] days of Premium from the moment it is entered).
      */
-    val reviewCodeAvailable: Boolean
+    val accessCodeAvailable: Boolean
 
-    /** Unlocks Premium on this device when [code] matches. Returns whether it matched. */
-    suspend fun redeemReviewCode(code: String): Boolean
+    /** Tries [code] on this phone. */
+    suspend fun redeemCode(code: String): CodeResult
 }
+
+enum class CodeResult {
+    /** The review code: Premium without end. */
+    UNLOCKED,
+
+    /** The tester code: Premium for [TESTER_DAYS] days from when it was first entered here. */
+    TESTER,
+
+    /** The tester code, but its days on this phone are over. */
+    EXPIRED,
+
+    /** Not a code of this build. */
+    WRONG,
+}
+
+/** How long the tester code gives Premium. */
+const val TESTER_DAYS = 14

@@ -123,6 +123,8 @@
     <string name="premium_code_wrong">Die code werkt niet. Controleer hem en probeer het opnieuw.</string>
     <string name="premium_code_unlock">Ontgrendelen</string>
     <string name="premium_code_cancel">Annuleren</string>
+    <string name="premium_code_expired">Deze testercode is op deze telefoon afgelopen. Bedankt voor het testen!</string>
+    <string name="premium_tester_body">Tester-Premium tot %1$s. Bedankt dat je New Journey helpt testen.</string>
     <string name="premium_dev_title">Ontwikkelaarsvoorbeeld (alleen testversies)</string>
     <string name="premium_dev_body">Toont de app als Premium-lid, zonder te betalen. Deze schakelaar bestaat niet in de versie op Google Play.</string>
     <string name="premium_dev_switch">Premium bekijken</string>

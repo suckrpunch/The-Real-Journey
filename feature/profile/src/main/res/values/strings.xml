@@ -138,6 +138,8 @@
     <string name="premium_code_wrong">That code doesn\'t work. Please check it and try again.</string>
     <string name="premium_code_unlock">Unlock</string>
     <string name="premium_code_cancel">Cancel</string>
+    <string name="premium_code_expired">This tester code has ended on this phone. Thank you for testing!</string>
+    <string name="premium_tester_body">Tester Premium until %1$s. Thank you for helping to test New Journey.</string>
     <string name="premium_dev_title">Developer preview (test builds only)</string>
     <string name="premium_dev_body">Shows the app as a Premium member, without paying. This switch does not exist in the version on Google Play.</string>
     <string name="premium_dev_switch">Preview Premium</string>

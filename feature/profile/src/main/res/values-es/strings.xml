@@ -126,6 +126,8 @@
     <string name="premium_code_wrong">Ese código no funciona. Compruébalo e inténtalo de nuevo.</string>
     <string name="premium_code_unlock">Desbloquear</string>
     <string name="premium_code_cancel">Cancelar</string>
+    <string name="premium_code_expired">Este código de prueba ha caducado en este teléfono. ¡Gracias por probar!</string>
+    <string name="premium_tester_body">Premium de prueba hasta el %1$s. Gracias por ayudar a probar New Journey.</string>
     <string name="premium_dev_title">Vista previa de desarrollo (solo versiones de prueba)</string>
     <string name="premium_dev_body">Muestra la aplicación como miembro Premium, sin pagar. Este interruptor no existe en la versión de Google Play.</string>
     <string name="premium_dev_switch">Vista previa de Premium</string>

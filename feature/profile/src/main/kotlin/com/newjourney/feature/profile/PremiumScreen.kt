@@ -37,6 +37,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -46,6 +47,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.newjourney.core.billing.CodeResult
 import com.newjourney.core.billing.EntitlementRepository
 import com.newjourney.core.billing.PlanPeriod
 import com.newjourney.core.billing.PlansState
@@ -58,6 +60,11 @@ import com.newjourney.core.designsystem.component.SwitchRow
 import com.newjourney.core.designsystem.theme.NewJourneyTheme
 import com.newjourney.core.model.Entitlement
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -81,11 +88,11 @@ internal class PremiumViewModel @Inject constructor(
         viewModelScope.launch { repository.setPreview(on) }
     }
 
-    val reviewCodeAvailable: Boolean = repository.reviewCodeAvailable
+    val accessCodeAvailable: Boolean = repository.accessCodeAvailable
 
-    /** Calls [onResult] with whether the code unlocked Premium. */
-    fun redeemReviewCode(code: String, onResult: (Boolean) -> Unit) {
-        viewModelScope.launch { onResult(repository.redeemReviewCode(code)) }
+    /** Calls [onResult] with what the code did. */
+    fun redeemCode(code: String, onResult: (CodeResult) -> Unit) {
+        viewModelScope.launch { onResult(repository.redeemCode(code)) }
     }
 }
 
@@ -127,16 +134,26 @@ internal fun PremiumRouteContent(onBack: () -> Unit, viewModel: PremiumViewModel
         if (entitlement.isPremium) {
             SoftCard(raised = true) {
                 Text(stringResource(R.string.premium_active_title), style = MaterialTheme.typography.titleLarge)
-                Text(
-                    stringResource(R.string.premium_active_body),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                SecondaryButton(
-                    text = stringResource(R.string.premium_manage),
-                    onClick = { openPlaySubscriptions(context) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                val testerUntil = entitlement.testerUntilMillis
+                if (testerUntil != null) {
+                    // Premium from the tester code: say until when, and there is nothing to manage in Play.
+                    Text(
+                        stringResource(R.string.premium_tester_body, formatTesterDate(testerUntil, LocalConfiguration.current.locales[0])),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else {
+                    Text(
+                        stringResource(R.string.premium_active_body),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    SecondaryButton(
+                        text = stringResource(R.string.premium_manage),
+                        onClick = { openPlaySubscriptions(context) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
             }
         } else {
             when (val state = plans) {
@@ -157,7 +174,7 @@ internal fun PremiumRouteContent(onBack: () -> Unit, viewModel: PremiumViewModel
             }
         }
 
-        if (!entitlement.isPremium && viewModel.reviewCodeAvailable) {
+        if (!entitlement.isPremium && viewModel.accessCodeAvailable) {
             var showCode by rememberSaveable { mutableStateOf(false) }
             TextButton(
                 onClick = { showCode = true },
@@ -167,7 +184,7 @@ internal fun PremiumRouteContent(onBack: () -> Unit, viewModel: PremiumViewModel
             }
             if (showCode) {
                 AccessCodeDialog(
-                    onRedeem = viewModel::redeemReviewCode,
+                    onRedeem = viewModel::redeemCode,
                     onDismiss = { showCode = false },
                 )
             }
@@ -189,11 +206,13 @@ internal fun PremiumRouteContent(onBack: () -> Unit, viewModel: PremiumViewModel
 
 @Composable
 private fun AccessCodeDialog(
-    onRedeem: (code: String, onResult: (Boolean) -> Unit) -> Unit,
+    onRedeem: (code: String, onResult: (CodeResult) -> Unit) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var code by rememberSaveable { mutableStateOf("") }
-    var wrong by rememberSaveable { mutableStateOf(false) }
+    // The last failed result (WRONG or EXPIRED), shown under the field until the code is changed.
+    var failed by rememberSaveable { mutableStateOf<CodeResult?>(null) }
+    val wrong = failed != null
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.premium_code_title)) },
@@ -202,12 +221,18 @@ private fun AccessCodeDialog(
                 Text(stringResource(R.string.premium_code_body), style = MaterialTheme.typography.bodyLarge)
                 OutlinedTextField(
                     value = code,
-                    onValueChange = { code = it; wrong = false },
+                    onValueChange = { code = it; failed = null },
                     label = { Text(stringResource(R.string.premium_code_label)) },
                     singleLine = true,
                     isError = wrong,
                     supportingText = if (wrong) {
-                        { Text(stringResource(R.string.premium_code_wrong)) }
+                        {
+                            Text(
+                                stringResource(
+                                    if (failed == CodeResult.EXPIRED) R.string.premium_code_expired else R.string.premium_code_wrong,
+                                ),
+                            )
+                        }
                     } else {
                         null
                     },
@@ -221,7 +246,14 @@ private fun AccessCodeDialog(
         },
         confirmButton = {
             TextButton(
-                onClick = { onRedeem(code) { ok -> if (ok) onDismiss() else wrong = true } },
+                onClick = {
+                    onRedeem(code) { result ->
+                        when (result) {
+                            CodeResult.UNLOCKED, CodeResult.TESTER -> onDismiss()
+                            CodeResult.EXPIRED, CodeResult.WRONG -> failed = result
+                        }
+                    }
+                },
                 enabled = code.isNotBlank(),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) { Text(stringResource(R.string.premium_code_unlock)) }
@@ -307,3 +339,9 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
     is ContextWrapper -> baseContext.findActivity()
     else -> null
 }
+
+/** "16 December 2026", in the app's language. */
+private fun formatTesterDate(millis: Long, locale: Locale): String =
+    DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)
+        .withLocale(locale)
+        .format(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()).toLocalDate())

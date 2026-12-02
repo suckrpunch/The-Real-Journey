@@ -14,7 +14,11 @@ object TimerLimits {
 }
 
 /** What the user currently has access to. Phase 4 fills this from verified Google Play purchases. */
-data class Entitlement(val isPremium: Boolean = false)
+/**
+ * [testerUntilMillis]: set only when Premium comes from a tester code (and not from Play or the
+ * review code), so the app can say until when it lasts.
+ */
+data class Entitlement(val isPremium: Boolean = false, val testerUntilMillis: Long? = null)
 
 enum class Mood { PEACEFUL, HAPPY, MOTIVATED, CALM, TIRED, STRESSED, ANXIOUS, SAD }
 

@@ -14,6 +14,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.newjourney.core.datastore.TesterCode
 import com.newjourney.core.datastore.UserSettingsRepository
 import com.newjourney.core.model.Entitlement
 import dagger.Binds
@@ -30,6 +31,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -66,16 +68,34 @@ internal class PlayEntitlementRepository @Inject constructor(
     override val previewOn: StateFlow<Boolean> =
         settings.debugPremium.stateIn(scope, SharingStarted.Eagerly, false)
 
-    override val reviewCodeAvailable: Boolean = BuildConfig.REVIEW_CODE.isNotEmpty()
+    private val reviewCodeAvailable = BuildConfig.REVIEW_CODE.isNotEmpty()
+    private val testerCodeAvailable = BuildConfig.TESTER_CODE.isNotEmpty()
+    override val accessCodeAvailable: Boolean = reviewCodeAvailable || testerCodeAvailable
 
     // Valid only while the stored code matches this build's code, so changing the code closes old access.
     private val reviewAccess = settings.reviewCode.map { stored ->
         reviewCodeAvailable && stored.equals(BuildConfig.REVIEW_CODE, ignoreCase = true)
     }
 
+    // "Now", moved on at every refresh (app start and each return to the app), so tester Premium
+    // ends on time without a running clock.
+    private val now = MutableStateFlow(System.currentTimeMillis())
+
+    /** Until when the tester code gives Premium on this phone, or null when it doesn't (any more). */
+    private val testerUntil = combine(settings.testerCode, now) { stored, time ->
+        stored
+            ?.takeIf { testerCodeAvailable && it.code.equals(BuildConfig.TESTER_CODE, ignoreCase = true) }
+            ?.let { it.startedAtMillis + TESTER_MILLIS }
+            ?.takeIf { it > time }
+    }
+
     override val entitlement: StateFlow<Entitlement> =
-        combine(confirmed, settings.cachedPremium, previewOn, reviewAccess) { fromPlay, cached, preview, review ->
-            Entitlement(isPremium = (previewAvailable && preview) || review || (fromPlay ?: cached))
+        combine(confirmed, settings.cachedPremium, previewOn, reviewAccess, testerUntil) { fromPlay, cached, preview, review, tester ->
+            val paidOrReview = (previewAvailable && preview) || review || (fromPlay ?: cached)
+            Entitlement(
+                isPremium = paidOrReview || tester != null,
+                testerUntilMillis = if (paidOrReview) null else tester,
+            )
         }.stateIn(scope, SharingStarted.Eagerly, Entitlement())
 
     private val purchasesListener = PurchasesUpdatedListener { result, purchases ->
@@ -103,6 +123,7 @@ internal class PlayEntitlementRepository @Inject constructor(
     }
 
     override suspend fun refresh() = refreshing.withLock {
+        now.value = System.currentTimeMillis()
         if (!connect()) {
             if (productDetails == null) _plans.value = PlansState.Unavailable
             return@withLock
@@ -133,11 +154,23 @@ internal class PlayEntitlementRepository @Inject constructor(
         if (previewAvailable) settings.setDebugPremium(on)
     }
 
-    override suspend fun redeemReviewCode(code: String): Boolean {
+    override suspend fun redeemCode(code: String): CodeResult {
         val entered = code.trim()
-        val matches = reviewCodeAvailable && entered.equals(BuildConfig.REVIEW_CODE, ignoreCase = true)
-        if (matches) settings.setReviewCode(entered)
-        return matches
+        if (reviewCodeAvailable && entered.equals(BuildConfig.REVIEW_CODE, ignoreCase = true)) {
+            settings.setReviewCode(entered)
+            return CodeResult.UNLOCKED
+        }
+        if (testerCodeAvailable && entered.equals(BuildConfig.TESTER_CODE, ignoreCase = true)) {
+            val time = System.currentTimeMillis()
+            now.value = time
+            // Entering the same code again never restarts the days.
+            val earlier = settings.testerCode.first()
+                ?.takeIf { it.code.equals(BuildConfig.TESTER_CODE, ignoreCase = true) }
+            if (earlier == null) settings.setTesterCode(TesterCode(BuildConfig.TESTER_CODE, time))
+            val start = earlier?.startedAtMillis ?: time
+            return if (start + TESTER_MILLIS > time) CodeResult.TESTER else CodeResult.EXPIRED
+        }
+        return CodeResult.WRONG
     }
 
     // ---- Google Play ----
@@ -269,6 +302,7 @@ internal class PlayEntitlementRepository @Inject constructor(
         const val BASE_ANNUAL = "annual"
         const val OFFER_ANNUAL_TRIAL = "annual-free-trial"
         private const val CONNECT_TIMEOUT_MS = 10_000L
+        private const val TESTER_MILLIS = TESTER_DAYS * 24L * 60 * 60 * 1000
         private const val TAG = "Billing"
     }
 }

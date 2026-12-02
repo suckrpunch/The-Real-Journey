@@ -69,6 +69,10 @@ interface UserSettingsRepository {
     val reviewCode: Flow<String?>
     suspend fun setReviewCode(code: String?)
 
+    /** The tester code entered on this phone and when it was first entered (epoch ms), or null. */
+    val testerCode: Flow<TesterCode?>
+    suspend fun setTesterCode(code: TesterCode)
+
     /** Name, age range and goals from the introduction. Only on this phone. */
     val userProfile: Flow<UserProfile>
     suspend fun setUserProfile(profile: UserProfile)
@@ -248,6 +252,18 @@ internal class DataStoreUserSettingsRepository @Inject constructor(
         dataStore.edit { if (code == null) it.remove(Keys.REVIEW_CODE) else it[Keys.REVIEW_CODE] = code }
     }
 
+    override val testerCode: Flow<TesterCode?> = safeData.map { prefs ->
+        val code = prefs[Keys.TESTER_CODE] ?: return@map null
+        TesterCode(code, prefs[Keys.TESTER_STARTED] ?: return@map null)
+    }
+
+    override suspend fun setTesterCode(code: TesterCode) {
+        dataStore.edit {
+            it[Keys.TESTER_CODE] = code.code
+            it[Keys.TESTER_STARTED] = code.startedAtMillis
+        }
+    }
+
     override val seenJourneyStages: Flow<Set<String>> = safeData.map { it[Keys.SEEN_STAGES] ?: emptySet() }
 
     override suspend fun markJourneyStagesSeen(stages: Set<String>) {
@@ -264,6 +280,8 @@ internal class DataStoreUserSettingsRepository @Inject constructor(
         val CACHED_PREMIUM = booleanPreferencesKey("premium_cached")
         val DEBUG_PREMIUM = booleanPreferencesKey("premium_debug_preview")
         val REVIEW_CODE = stringPreferencesKey("premium_review_code")
+        val TESTER_CODE = stringPreferencesKey("premium_tester_code")
+        val TESTER_STARTED = longPreferencesKey("premium_tester_started")
         val PROFILE_NAME = stringPreferencesKey("profile_name")
         val PROFILE_AGE = stringPreferencesKey("profile_age_range")
         val PROFILE_GOALS = stringSetPreferencesKey("profile_goals")
@@ -295,3 +313,6 @@ internal class DataStoreUserSettingsRepository @Inject constructor(
 /** The voice starts a little below full, so it can be turned both up and down. */
 const val DEFAULT_VOICE_VOLUME = 0.9f
 const val MIN_VOICE_VOLUME = 0f
+
+/** A tester code as entered on this phone: Premium lasts a fixed time from [startedAtMillis]. */
+data class TesterCode(val code: String, val startedAtMillis: Long)

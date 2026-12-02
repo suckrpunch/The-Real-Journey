@@ -123,6 +123,8 @@
     <string name="premium_code_wrong">Dieser Code funktioniert nicht. Bitte prüfe ihn und versuche es erneut.</string>
     <string name="premium_code_unlock">Freischalten</string>
     <string name="premium_code_cancel">Abbrechen</string>
+    <string name="premium_code_expired">Dieser Testercode ist auf diesem Handy abgelaufen. Danke fürs Testen!</string>
+    <string name="premium_tester_body">Tester-Premium bis %1$s. Danke, dass du New Journey testest.</string>
     <string name="premium_dev_title">Entwicklervorschau (nur Testversionen)</string>
     <string name="premium_dev_body">Zeigt die App wie für Premium-Mitglieder, ohne zu bezahlen. Diesen Schalter gibt es in der Version auf Google Play nicht.</string>
     <string name="premium_dev_switch">Premium-Vorschau</string>
