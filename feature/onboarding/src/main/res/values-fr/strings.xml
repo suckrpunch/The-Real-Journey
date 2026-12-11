@@ -41,4 +41,20 @@
     <string name="onboarding_first_begin">Commencer %1$d minutes</string>
     <string name="onboarding_to_home">Aller à l\'accueil</string>
     <string name="onboarding_done">Terminé</string>
+    <string name="onboarding_experience_title">La méditation est-elle nouvelle pour vous ?</string>
+    <string name="onboarding_experience_body">En quatre courtes étapes, nous expliquons ce qu\'est la méditation, ce qu\'elle peut vous apporter et comment commencer. Si vous connaissez déjà, vous pouvez passer.</string>
+    <string name="onboarding_experience_learn">Oui, montrez-moi comment faire</string>
+    <string name="onboarding_experience_skip">Je connais déjà</string>
+    <string name="intro_1_title">Qu\'est-ce que la méditation ?</string>
+    <string name="intro_1_body">Méditer, c\'est prendre quelques minutes au calme pour remarquer votre respiration, votre corps et vos pensées, sans les juger. Il n\'y a rien à accomplir, et vous ne pouvez pas mal faire.</string>
+    <string name="intro_2_title">Que peut-elle vous apporter ?</string>
+    <string name="intro_2_body">Pratiquée régulièrement, la méditation peut vous aider à vous sentir plus calme, à mieux dormir, à moins ruminer et à vous concentrer plus facilement. Quelques minutes par jour suffisent pour commencer.</string>
+    <string name="intro_3_title">Comment faire ?</string>
+    <string name="intro_3_body">Asseyez-vous ou allongez-vous confortablement et fermez les yeux. Respirez calmement et suivez votre souffle qui entre et qui sort. Votre esprit s\'égare ? C\'est normal. Revenez doucement à votre respiration : c\'est cela, méditer.</string>
+    <string name="intro_4_title">Votre première fois</string>
+    <string name="intro_4_body">Commencez par cinq minutes. Une douce cloche marque le début et la fin : inutile de surveiller l\'heure. La musique ou une voix guidée peuvent aider, et le silence convient aussi.</string>
+    <string name="intro_next">Suivant</string>
+    <string name="intro_previous">Précédent</string>
+    <string name="intro_page">Page %1$d sur %2$d</string>
+    <string name="intro_close">Fermer</string>
 </resources>

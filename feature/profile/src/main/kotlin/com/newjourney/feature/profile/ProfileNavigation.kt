@@ -39,6 +39,10 @@ fun NavGraphBuilder.profileScreens(
     onEditAboutYou: () -> Unit,
     onBack: () -> Unit,
     onStartMeditation: () -> Unit = {},
+    /** Opens the short explanation of what meditation is and how to begin. */
+    onOpenMeditationIntro: () -> Unit = {},
+    /** Shows the tour of the app again, on Home. */
+    onReplayTour: () -> Unit = {},
 ) {
     composable<ProfileRoute> {
         ProfileRouteContent(
@@ -47,6 +51,8 @@ fun NavGraphBuilder.profileScreens(
             onOpenJourney = onOpenJourney,
             onOpenPremium = onOpenPremium,
             onEditAboutYou = onEditAboutYou,
+            onOpenMeditationIntro = onOpenMeditationIntro,
+            onReplayTour = onReplayTour,
         )
     }
     composable<JourneyRoute> {

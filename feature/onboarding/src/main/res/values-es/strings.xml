@@ -41,4 +41,20 @@
     <string name="onboarding_first_begin">Empezar %1$d minutos</string>
     <string name="onboarding_to_home">Ir a Inicio</string>
     <string name="onboarding_done">Listo</string>
+    <string name="onboarding_experience_title">¿Eres nuevo en la meditación?</string>
+    <string name="onboarding_experience_body">En cuatro pasos breves te explicamos qué es la meditación, qué puede hacer por ti y cómo empezar. Si ya la conoces, puedes saltarlo.</string>
+    <string name="onboarding_experience_learn">Sí, enséñame cómo funciona</string>
+    <string name="onboarding_experience_skip">Ya lo conozco</string>
+    <string name="intro_1_title">¿Qué es meditar?</string>
+    <string name="intro_1_body">Meditar es tomarte unos minutos de calma para notar tu respiración, tu cuerpo y tus pensamientos, sin juzgarlos. No hay nada que conseguir y no puedes hacerlo mal.</string>
+    <string name="intro_2_title">¿Qué puede hacer por ti?</string>
+    <string name="intro_2_body">Si la practicas con regularidad, la meditación puede ayudarte a sentirte más tranquilo, dormir mejor, preocuparte menos y concentrarte con más facilidad. Unos minutos al día bastan para empezar.</string>
+    <string name="intro_3_title">¿Cómo se hace?</string>
+    <string name="intro_3_body">Siéntate o túmbate cómodamente y cierra los ojos. Respira con calma y sigue tu respiración al entrar y al salir. ¿Tu mente se ha ido a otra parte? Es normal. Vuelve con suavidad a tu respiración: eso es meditar.</string>
+    <string name="intro_4_title">Tu primera vez</string>
+    <string name="intro_4_body">Empieza con cinco minutos. Una campana suave marca el inicio y el final, así no tienes que mirar el reloj. La música o una voz guía pueden ayudar, y el silencio también está bien.</string>
+    <string name="intro_next">Siguiente</string>
+    <string name="intro_previous">Anterior</string>
+    <string name="intro_page">Página %1$d de %2$d</string>
+    <string name="intro_close">Cerrar</string>
 </resources>

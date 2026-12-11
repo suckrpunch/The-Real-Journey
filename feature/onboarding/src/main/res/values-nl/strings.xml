@@ -41,4 +41,20 @@
     <string name="onboarding_first_begin">Begin %1$d minuten</string>
     <string name="onboarding_to_home">Naar Home</string>
     <string name="onboarding_done">Klaar</string>
+    <string name="onboarding_experience_title">Ben je nieuw met mediteren?</string>
+    <string name="onboarding_experience_body">In vier korte stappen leggen we uit wat mediteren is, wat het voor je kan doen en hoe je begint. Ken je het al, dan kun je dit overslaan.</string>
+    <string name="onboarding_experience_learn">Ja, laat zien hoe het werkt</string>
+    <string name="onboarding_experience_skip">Ik ken het al</string>
+    <string name="intro_1_title">Wat is mediteren?</string>
+    <string name="intro_1_body">Mediteren is een paar rustige minuten nemen om je adem, je lichaam en je gedachten op te merken, zonder er een oordeel over te hebben. Je hoeft niets te bereiken, en je kunt het niet fout doen.</string>
+    <string name="intro_2_title">Wat kan het voor je doen?</string>
+    <string name="intro_2_body">Als je het regelmatig doet, kan mediteren je helpen om rustiger te worden, beter te slapen, minder te piekeren en je makkelijker te concentreren. Een paar minuten per dag is genoeg om te beginnen.</string>
+    <string name="intro_3_title">Hoe doe je het?</string>
+    <string name="intro_3_body">Ga comfortabel zitten of liggen en sluit je ogen. Adem rustig en volg je adem in en uit. Dwalen je gedachten af? Dat is normaal. Kom rustig terug bij je adem: dát is mediteren.</string>
+    <string name="intro_4_title">Je eerste keer</string>
+    <string name="intro_4_body">Begin met vijf minuten. Een zachte bel geeft het begin en het einde aan, zodat je niet op de klok hoeft te letten. Muziek of een begeleidende stem kan helpen, en stilte is ook goed.</string>
+    <string name="intro_next">Volgende</string>
+    <string name="intro_previous">Vorige</string>
+    <string name="intro_page">Pagina %1$d van %2$d</string>
+    <string name="intro_close">Sluiten</string>
 </resources>

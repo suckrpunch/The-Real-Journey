@@ -117,3 +117,9 @@ Rules that keep the code easy to change:
 ## Fonts
 
 Fraunces and Nunito Sans, both under the SIL Open Font License 1.1 (see `licenses/`). The bundled files contain the Latin character set; add the extended sets when other languages are added.
+
+## Introduction to meditation and the app tour
+
+- After the goals in the introduction, newcomers are asked "Are you new to meditation?". "Yes" opens four short illustrated pages (what it is, what it can do, how to do it, a first time); "I already know it" skips them. The same pages open from Profile → Help and introduction → "What is meditation?".
+- The illustrations are drawn in code (`feature/onboarding/.../IntroIllustration.kt`). An image `core/designsystem/src/main/assets/covers/intro-1.webp` … `intro-4.webp` replaces the drawing of that page; ChatGPT prompts for them are in `docs/intro-illustration-prompts.md`.
+- The app tour: five tips on Home (start a meditation, then each tab), shown once; Skip ends it. Profile → Help and introduction → "Take the app tour again" shows it again. Elements are marked with `Modifier.tourTarget("…")`.

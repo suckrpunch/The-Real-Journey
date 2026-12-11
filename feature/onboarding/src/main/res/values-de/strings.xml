@@ -41,4 +41,20 @@
     <string name="onboarding_first_begin">%1$d Minuten beginnen</string>
     <string name="onboarding_to_home">Zur Startseite</string>
     <string name="onboarding_done">Fertig</string>
+    <string name="onboarding_experience_title">Ist Meditation neu für dich?</string>
+    <string name="onboarding_experience_body">In vier kurzen Schritten erklären wir, was Meditation ist, was sie dir bringen kann und wie du beginnst. Kennst du es schon, kannst du das überspringen.</string>
+    <string name="onboarding_experience_learn">Ja, zeig mir, wie es geht</string>
+    <string name="onboarding_experience_skip">Ich kenne es schon</string>
+    <string name="intro_1_title">Was ist Meditation?</string>
+    <string name="intro_1_body">Meditieren heißt, dir ein paar ruhige Minuten zu nehmen und deinen Atem, deinen Körper und deine Gedanken wahrzunehmen, ohne sie zu bewerten. Du musst nichts erreichen, und du kannst nichts falsch machen.</string>
+    <string name="intro_2_title">Was kann sie dir bringen?</string>
+    <string name="intro_2_body">Regelmäßig geübt, kann Meditation dir helfen, ruhiger zu werden, besser zu schlafen, weniger zu grübeln und dich leichter zu konzentrieren. Ein paar Minuten am Tag reichen für den Anfang.</string>
+    <string name="intro_3_title">Wie geht es?</string>
+    <string name="intro_3_body">Setz oder leg dich bequem hin und schließ die Augen. Atme ruhig und folge deinem Atem ein und aus. Schweifen deine Gedanken ab? Das ist normal. Kehr sanft zu deinem Atem zurück: Genau das ist Meditieren.</string>
+    <string name="intro_4_title">Dein erstes Mal</string>
+    <string name="intro_4_body">Beginne mit fünf Minuten. Eine sanfte Glocke markiert Anfang und Ende, so musst du nicht auf die Uhr schauen. Musik oder eine begleitende Stimme können helfen, und Stille ist auch gut.</string>
+    <string name="intro_next">Weiter</string>
+    <string name="intro_previous">Zurück</string>
+    <string name="intro_page">Seite %1$d von %2$d</string>
+    <string name="intro_close">Schließen</string>
 </resources>

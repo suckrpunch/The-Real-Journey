@@ -81,6 +81,10 @@ interface UserSettingsRepository {
     val introductionDone: Flow<Boolean>
     suspend fun setIntroductionDone()
 
+    /** Whether the short tour of the app (tips on Home) has been seen or skipped. */
+    val appTourDone: Flow<Boolean>
+    suspend fun setAppTourDone(done: Boolean)
+
     /** Journey stages whose arrival the user has already seen, by stage name. */
     val seenJourneyStages: Flow<Set<String>>
     suspend fun markJourneyStagesSeen(stages: Set<String>)
@@ -242,6 +246,12 @@ internal class DataStoreUserSettingsRepository @Inject constructor(
 
     override val introductionDone: Flow<Boolean> = safeData.map { it[Keys.INTRO_DONE] ?: false }
 
+    override val appTourDone: Flow<Boolean> = safeData.map { it[Keys.APP_TOUR_DONE] ?: false }
+
+    override suspend fun setAppTourDone(done: Boolean) {
+        dataStore.edit { it[Keys.APP_TOUR_DONE] = done }
+    }
+
     override suspend fun setIntroductionDone() {
         dataStore.edit { it[Keys.INTRO_DONE] = true }
     }
@@ -286,6 +296,7 @@ internal class DataStoreUserSettingsRepository @Inject constructor(
         val PROFILE_AGE = stringPreferencesKey("profile_age_range")
         val PROFILE_GOALS = stringSetPreferencesKey("profile_goals")
         val INTRO_DONE = booleanPreferencesKey("introduction_done")
+        val APP_TOUR_DONE = booleanPreferencesKey("app_tour_done")
         val SEEN_STAGES = stringSetPreferencesKey("journey_seen_stages")
         val SEEN_MILESTONES = stringSetPreferencesKey("milestones_seen")
         val DAILY_GOAL = intPreferencesKey("daily_goal_minutes")

@@ -136,4 +136,8 @@
     <string name="language_title">Taal</string>
     <string name="language_system">Zelfde als mijn telefoon</string>
     <string name="language_cancel">Annuleren</string>
+    <string name="help_title">Hulp en uitleg</string>
+    <string name="help_body">Nieuw met mediteren, of wil je het nog eens teruglezen?</string>
+    <string name="help_meditation">Wat is mediteren?</string>
+    <string name="help_tour">Rondleiding door de app</string>
 </resources>

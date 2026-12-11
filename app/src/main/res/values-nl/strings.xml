@@ -11,4 +11,18 @@
     <string name="mini_player_pause">Pauzeren</string>
     <string name="mini_player_stop">Muziek stoppen</string>
     <string name="mini_player_minutes">%1$d min</string>
+    <string name="tour_count">%1$d van %2$d</string>
+    <string name="tour_next">Volgende</string>
+    <string name="tour_skip">Overslaan</string>
+    <string name="tour_done">Begrepen</string>
+    <string name="tour_start_title">Begin hier</string>
+    <string name="tour_start_body">Kies een tijd en tik op Beginnen. Een zachte bel geeft het begin en het einde aan.</string>
+    <string name="tour_explore_title">Ontdekken</string>
+    <string name="tour_explore_body">Muziek voor slaap, rust, focus en meer. Tik op een hoes om te luisteren.</string>
+    <string name="tour_meditate_title">Mediteren</string>
+    <string name="tour_meditate_body">Stel je timer, bel, achtergrondgeluid en begeleidende stem in.</string>
+    <string name="tour_journal_title">Dagboek</string>
+    <string name="tour_journal_body">Schrijf op hoe je je voelt. Het blijft alleen op je telefoon.</string>
+    <string name="tour_profile_title">Profiel</string>
+    <string name="tour_profile_body">Je reis, mijlpalen, herinneringen en instellingen. Hier kun je deze rondleiding ook opnieuw bekijken.</string>
 </resources>

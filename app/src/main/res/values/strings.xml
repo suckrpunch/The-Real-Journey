@@ -14,4 +14,18 @@
     <string name="mini_player_pause">Pause</string>
     <string name="mini_player_stop">Stop the music</string>
     <string name="mini_player_minutes">%1$d min</string>
+    <string name="tour_count">%1$d of %2$d</string>
+    <string name="tour_next">Next</string>
+    <string name="tour_skip">Skip</string>
+    <string name="tour_done">Got it</string>
+    <string name="tour_start_title">Start here</string>
+    <string name="tour_start_body">Pick a length and tap Begin. A soft bell marks the start and the end.</string>
+    <string name="tour_explore_title">Explore</string>
+    <string name="tour_explore_body">Music for sleep, rest, focus and more. Tap a cover to listen.</string>
+    <string name="tour_meditate_title">Meditate</string>
+    <string name="tour_meditate_body">Set your timer, bell, background sound and guiding voice.</string>
+    <string name="tour_journal_title">Journal</string>
+    <string name="tour_journal_body">Write down how you feel. It stays on your phone only.</string>
+    <string name="tour_profile_title">Profile</string>
+    <string name="tour_profile_body">Your journey, milestones, reminders and settings. You can take this tour again here.</string>
 </resources>

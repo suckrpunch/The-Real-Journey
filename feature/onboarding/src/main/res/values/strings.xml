@@ -46,4 +46,20 @@
     <string name="onboarding_first_begin">Begin %1$d minutes</string>
     <string name="onboarding_to_home">Go to Home</string>
     <string name="onboarding_done">Done</string>
+    <string name="onboarding_experience_title">Are you new to meditation?</string>
+    <string name="onboarding_experience_body">In four short steps we explain what meditation is, what it can do for you and how to begin. You can skip it if you already know.</string>
+    <string name="onboarding_experience_learn">Yes, show me how it works</string>
+    <string name="onboarding_experience_skip">I already know it</string>
+    <string name="intro_1_title">What is meditation?</string>
+    <string name="intro_1_body">Meditation means taking a few quiet minutes to notice your breath, your body and your thoughts, without judging them. There is nothing to achieve, and you can\'t do it wrong.</string>
+    <string name="intro_2_title">What can it do for you?</string>
+    <string name="intro_2_body">Practised regularly, meditation can help you feel calmer, sleep better, worry less and focus more easily. A few minutes a day is enough to begin.</string>
+    <string name="intro_3_title">How do you do it?</string>
+    <string name="intro_3_body">Sit or lie comfortably and close your eyes. Breathe calmly and follow your breath in and out. Has your mind wandered off? That\'s normal. Gently come back to your breath: that is meditating.</string>
+    <string name="intro_4_title">Your first time</string>
+    <string name="intro_4_body">Start with five minutes. A soft bell marks the start and the end, so you never need to watch the clock. Music or a guiding voice can help, and silence is fine too.</string>
+    <string name="intro_next">Next</string>
+    <string name="intro_previous">Previous</string>
+    <string name="intro_page">Page %1$d of %2$d</string>
+    <string name="intro_close">Close</string>
 </resources>

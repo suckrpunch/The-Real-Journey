@@ -74,6 +74,7 @@ import com.newjourney.core.designsystem.component.asMetaLine
 import com.newjourney.core.designsystem.component.categoryIcon
 import com.newjourney.core.designsystem.component.moodColor
 import com.newjourney.core.designsystem.component.moodLabel
+import com.newjourney.core.designsystem.component.tourTarget
 import com.newjourney.core.designsystem.theme.NewJourneyTheme
 import com.newjourney.core.designsystem.theme.QuoteTextStyle
 import com.newjourney.core.model.Category
@@ -349,7 +350,8 @@ private fun QuickStart(
     onBegin: () -> Unit,
     onRoutine: (Routine) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
+    // The first stop of the app tour: lengths and Begin.
+    Column(Modifier.tourTarget("home_start"), verticalArrangement = Arrangement.spacedBy(20.dp)) {
         SectionTitle(stringResource(R.string.home_start_title), Modifier.padding(start = 4.dp))
         // Four lengths across the width, as in the approved design. The fifth (60 minutes) peeks in at
         // the right edge, so it is clear the row scrolls. Premium members see no Free/Premium labels.

@@ -1,8 +1,5 @@
 package com.newjourney.app.navigation
 
-import com.newjourney.feature.meditate.ActiveSessionBar
-import androidx.compose.ui.unit.sp
-import com.newjourney.core.designsystem.component.FitText
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -17,14 +14,20 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
@@ -32,8 +35,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.newjourney.app.R
+import com.newjourney.core.designsystem.component.FitText
 import com.newjourney.core.designsystem.component.LocalOpenPremium
 import com.newjourney.core.designsystem.component.LocalOpenReminders
+import com.newjourney.core.designsystem.component.LocalTourTargets
+import com.newjourney.core.designsystem.component.TourTargets
+import com.newjourney.core.designsystem.component.tourTarget
 import com.newjourney.core.designsystem.icon.NavIcons
 import com.newjourney.core.designsystem.theme.NavigationLabelStyle
 import com.newjourney.core.designsystem.theme.NewJourneyTheme
@@ -46,11 +53,14 @@ import com.newjourney.feature.home.homeScreen
 import com.newjourney.feature.journal.JournalEditorRoute
 import com.newjourney.feature.journal.JournalRoute
 import com.newjourney.feature.journal.journalScreens
+import com.newjourney.feature.meditate.ActiveSessionBar
 import com.newjourney.feature.meditate.MeditateRoute
 import com.newjourney.feature.meditate.MeditationSessionRoute
 import com.newjourney.feature.meditate.meditateScreen
 import com.newjourney.feature.meditate.meditationSessionScreen
+import com.newjourney.feature.onboarding.MeditationIntroRoute
 import com.newjourney.feature.onboarding.OnboardingRoute
+import com.newjourney.feature.onboarding.meditationIntroScreen
 import com.newjourney.feature.onboarding.onboardingScreen
 import com.newjourney.feature.profile.JourneyRoute
 import com.newjourney.feature.profile.MilestoneCelebration
@@ -61,6 +71,7 @@ import com.newjourney.feature.profile.RemindersRoute
 import com.newjourney.feature.profile.StageRoute
 import com.newjourney.feature.profile.profileScreens
 import kotlin.reflect.KClass
+import kotlinx.coroutines.delay
 
 /** The five tabs, in order. Every tab has an icon and a text label. */
 enum class TopLevelDestination(
@@ -111,7 +122,23 @@ fun NewJourneyApp(
         }
     }
 
+    // The app tour: shown once on Home after the introduction, and again when asked for in Profile.
+    val tourTargets = remember { TourTargets() }
+    val tourViewModel: AppTourViewModel = hiltViewModel()
+    val tourDone by tourViewModel.done.collectAsStateWithLifecycle()
+    val onHome = currentDestination?.hasRoute(HomeRoute::class) == true
+    var tourReady by remember { mutableStateOf(false) }
+    LaunchedEffect(onHome, tourDone) {
+        tourReady = false
+        // A moment for Home to settle, so the tour points at things where they really are.
+        if (onHome && tourDone == false) {
+            delay(700)
+            tourReady = true
+        }
+    }
+
     CompositionLocalProvider(
+        LocalTourTargets provides tourTargets,
         LocalOpenPremium provides openPremium,
         LocalOpenReminders provides { navController.navigate(RemindersRoute) { launchSingleTop = true } },
     ) {
@@ -131,6 +158,7 @@ fun NewJourneyApp(
                                 (destination == TopLevelDestination.EXPLORE && inLibrary) ||
                                 (destination == TopLevelDestination.PROFILE && inProfile)
                             NavigationBarItem(
+                                modifier = Modifier.tourTarget("tab_" + destination.name.lowercase()),
                                 selected = selected,
                                 onClick = { navController.navigateToTab(destination.route) },
                                 icon = {
@@ -174,6 +202,13 @@ fun NewJourneyApp(
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding),
         ) {
+            meditationIntroScreen(
+                onClose = { navController.popBackStack() },
+                onStartMeditation = { minutes ->
+                    navController.popBackStack()
+                    navController.navigate(MeditationSessionRoute(minutes))
+                },
+            )
             onboardingScreen(
                 onFinished = finishIntroduction,
                 onOpenTrack = { id -> finishIntroduction(); openTrack(id) },
@@ -248,8 +283,16 @@ fun NewJourneyApp(
                 onEditAboutYou = { navController.navigate(OnboardingRoute(editing = true)) { launchSingleTop = true } },
                 onBack = { navController.popBackStack() },
                 onStartMeditation = { navController.navigateToTab(MeditateRoute()) },
+                onOpenMeditationIntro = { navController.navigate(MeditationIntroRoute) { launchSingleTop = true } },
+                onReplayTour = {
+                    tourViewModel.replay()
+                    navController.navigateToTab(HomeRoute)
+                },
             )
         }
+    }
+    if (tourReady && onHome && tourDone == false) {
+        AppTour(steps = appTourSteps(), targets = tourTargets, onFinish = tourViewModel::finish)
     }
     // A milestone reached anywhere (timer or music) shows as a popup, so it is not missed.
     MilestoneCelebration(

@@ -86,13 +86,25 @@ internal fun OnboardingRouteContent(
         TopRow(
             state = state,
             onBack = { if (!viewModel.back()) onFinished() },
-            onSkip = { if (state.editing) onFinished() else viewModel.skipAll(onFinished) },
+            onSkip = {
+                when {
+                    // The answers are saved already: skipping here only skips the explanation.
+                    state.step == OnboardingStep.EXPERIENCE || state.step == OnboardingStep.LEARN -> viewModel.toPicks()
+                    state.editing -> onFinished()
+                    else -> viewModel.skipAll(onFinished)
+                }
+            },
         )
         when (state.step) {
             OnboardingStep.WELCOME -> WelcomeStep(onBegin = viewModel::next)
             OnboardingStep.NAME -> NameStep(name = state.name, onNameChange = viewModel::setName, onContinue = viewModel::next)
             OnboardingStep.AGE -> AgeStep(selected = state.ageRange, onSelect = viewModel::setAge, onContinue = viewModel::next)
             OnboardingStep.GOALS -> GoalsStep(selected = state.goals, onToggle = viewModel::toggleGoal, onContinue = viewModel::next)
+            OnboardingStep.EXPERIENCE -> ExperienceStep(onLearn = viewModel::learn, onSkip = viewModel::toPicks)
+            OnboardingStep.LEARN -> MeditationIntro(
+                finishLabel = stringResource(R.string.onboarding_continue),
+                onFinish = viewModel::toPicks,
+            )
             OnboardingStep.PICKS -> PicksStep(
                 state = state,
                 onOpenTrack = onOpenTrack,
@@ -105,7 +117,8 @@ internal fun OnboardingRouteContent(
 
 @Composable
 private fun TopRow(state: OnboardingUiState, onBack: () -> Unit, onSkip: () -> Unit) {
-    val showBack = state.questionNumber != null && !(state.editing && state.step == OnboardingStep.NAME)
+    val showBack = (state.questionNumber != null && !(state.editing && state.step == OnboardingStep.NAME)) ||
+        state.step == OnboardingStep.EXPERIENCE || state.step == OnboardingStep.LEARN
     Row(
         Modifier.fillMaxWidth().heightIn(min = MinTouchTarget),
         verticalAlignment = Alignment.CenterVertically,
@@ -233,6 +246,21 @@ private fun GoalsStep(selected: Set<Goal>, onToggle: (Goal) -> Unit, onContinue:
         text = stringResource(if (selected.isEmpty()) R.string.onboarding_skip_question else R.string.onboarding_show_picks),
         onClick = onContinue,
     )
+}
+
+/** "Are you new to meditation?": two big answers; the explanation is never forced on anyone. */
+@Composable
+private fun ExperienceStep(onLearn: () -> Unit, onSkip: () -> Unit) {
+    Heading(stringResource(R.string.onboarding_experience_title), stringResource(R.string.onboarding_experience_body))
+    IntroIllustration(page = 0, modifier = Modifier.fillMaxWidth())
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        PrimaryButton(text = stringResource(R.string.onboarding_experience_learn), onClick = onLearn)
+        SecondaryButton(
+            text = stringResource(R.string.onboarding_experience_skip),
+            onClick = onSkip,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
 }
 
 /** A large, easy-to-tap answer row. The whole row is the touch target. */

@@ -136,4 +136,8 @@
     <string name="language_title">Sprache</string>
     <string name="language_system">Wie mein Handy</string>
     <string name="language_cancel">Abbrechen</string>
+    <string name="help_title">Hilfe und Einführung</string>
+    <string name="help_body">Neu beim Meditieren, oder möchtest du es noch einmal nachlesen?</string>
+    <string name="help_meditation">Was ist Meditation?</string>
+    <string name="help_tour">App-Tour noch einmal ansehen</string>
 </resources>

@@ -23,6 +23,8 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.NotificationsNone
 import androidx.compose.material.icons.outlined.Route
+import androidx.compose.material.icons.outlined.SelfImprovement
+import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -149,6 +151,8 @@ internal fun ProfileRouteContent(
     onOpenJourney: () -> Unit,
     onOpenPremium: () -> Unit,
     onEditAboutYou: () -> Unit = {},
+    onOpenMeditationIntro: () -> Unit = {},
+    onReplayTour: () -> Unit = {},
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -172,6 +176,32 @@ internal fun ProfileRouteContent(
         LanguageCard()
         PremiumCard(state.isPremium, onOpenPremium)
         AboutYouCard(profile, onEditAboutYou)
+        HelpCard(onOpenMeditationIntro, onReplayTour)
+    }
+}
+
+/** For newcomers, or as a refresher: what meditation is, and the tour of the app. */
+@Composable
+private fun HelpCard(onOpenMeditationIntro: () -> Unit, onReplayTour: () -> Unit) {
+    SoftCard {
+        Text(stringResource(R.string.help_title), style = MaterialTheme.typography.titleLarge)
+        Text(
+            stringResource(R.string.help_body),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        SecondaryButton(
+            text = stringResource(R.string.help_meditation),
+            onClick = onOpenMeditationIntro,
+            modifier = Modifier.fillMaxWidth(),
+            leading = { Icon(Icons.Outlined.SelfImprovement, contentDescription = null) },
+        )
+        SecondaryButton(
+            text = stringResource(R.string.help_tour),
+            onClick = onReplayTour,
+            modifier = Modifier.fillMaxWidth(),
+            leading = { Icon(Icons.Outlined.TouchApp, contentDescription = null) },
+        )
     }
 }
 

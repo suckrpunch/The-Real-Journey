@@ -11,4 +11,18 @@
     <string name="mini_player_pause">Pause</string>
     <string name="mini_player_stop">Arrêter la musique</string>
     <string name="mini_player_minutes">%1$d min</string>
+    <string name="tour_count">%1$d sur %2$d</string>
+    <string name="tour_next">Suivant</string>
+    <string name="tour_skip">Passer</string>
+    <string name="tour_done">Compris</string>
+    <string name="tour_start_title">Commencez ici</string>
+    <string name="tour_start_body">Choisissez une durée et touchez Commencer. Une douce cloche marque le début et la fin.</string>
+    <string name="tour_explore_title">Explorer</string>
+    <string name="tour_explore_body">De la musique pour dormir, se détendre, se concentrer et plus encore. Touchez une pochette pour écouter.</string>
+    <string name="tour_meditate_title">Méditer</string>
+    <string name="tour_meditate_body">Réglez votre minuteur, la cloche, le son d\'ambiance et la voix guidée.</string>
+    <string name="tour_journal_title">Journal</string>
+    <string name="tour_journal_body">Notez ce que vous ressentez. Cela reste uniquement sur votre téléphone.</string>
+    <string name="tour_profile_title">Profil</string>
+    <string name="tour_profile_body">Votre voyage, vos étapes, vos rappels et vos réglages. Vous pouvez aussi revoir cette visite ici.</string>
 </resources>

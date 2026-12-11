@@ -139,4 +139,8 @@
     <string name="language_title">Langue</string>
     <string name="language_system">Comme mon téléphone</string>
     <string name="language_cancel">Annuler</string>
+    <string name="help_title">Aide et introduction</string>
+    <string name="help_body">Nouveau dans la méditation, ou envie de relire les bases ?</string>
+    <string name="help_meditation">Qu\'est-ce que la méditation ?</string>
+    <string name="help_tour">Revoir la visite de l\'app</string>
 </resources>

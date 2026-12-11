@@ -25,8 +25,11 @@ import javax.inject.Inject
 /** A suggested track with where it lives in the library, for example "Sleep · Deep sleep". */
 data class Pick(val track: Track, val place: String, val colorHex: String?, val premium: Boolean)
 
-/** The introduction, one question per screen. */
-enum class OnboardingStep { WELCOME, NAME, AGE, GOALS, PICKS }
+/**
+ * The introduction, one question per screen. After the goals: whether meditation is new to them
+ * ([EXPERIENCE]); if so, a short illustrated explanation ([LEARN]), then the suggestions.
+ */
+enum class OnboardingStep { WELCOME, NAME, AGE, GOALS, EXPERIENCE, LEARN, PICKS }
 
 data class OnboardingUiState(
     val step: OnboardingStep = OnboardingStep.WELCOME,
@@ -125,8 +128,25 @@ class OnboardingViewModel @Inject constructor(
     /** Moves on. After the goals the answers are saved, so the suggestions screen can be left any way. */
     fun next() {
         val current = OnboardingStep.valueOf(step.value)
-        if (current == OnboardingStep.GOALS) saveAnswers()
-        OnboardingStep.entries.getOrNull(current.ordinal + 1)?.let { savedStateHandle[KEY_STEP] = it.name }
+        if (current == OnboardingStep.GOALS) {
+            saveAnswers()
+            // Changing answers from Profile goes straight back to the suggestions.
+            if (editing) {
+                goTo(OnboardingStep.PICKS)
+                return
+            }
+        }
+        OnboardingStep.entries.getOrNull(current.ordinal + 1)?.let { goTo(it) }
+    }
+
+    /** "Yes, show me how it works": the short explanation of meditation. */
+    fun learn() = goTo(OnboardingStep.LEARN)
+
+    /** "I already know it", Skip, or the end of the explanation: on to the suggestions. */
+    fun toPicks() = goTo(OnboardingStep.PICKS)
+
+    private fun goTo(target: OnboardingStep) {
+        savedStateHandle[KEY_STEP] = target.name
     }
 
     /** Returns true when there was an earlier step to go back to. */
