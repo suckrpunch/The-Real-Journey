@@ -16,8 +16,8 @@ android {
         applicationId = "nl.FrequenC.NewJourney"
         minSdk = 26
         targetSdk = 36
-        versionCode = 69
-        versionName = "0.24.0"
+        versionCode = 70
+        versionName = "0.24.1"
     }
 
     buildTypes {

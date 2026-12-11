@@ -143,4 +143,5 @@
     <string name="help_body">¿Eres nuevo meditando o quieres repasarlo?</string>
     <string name="help_meditation">¿Qué es meditar?</string>
     <string name="help_tour">Ver de nuevo el recorrido</string>
+    <string name="profile_version">New Journey · Versión %1$s</string>
 </resources>

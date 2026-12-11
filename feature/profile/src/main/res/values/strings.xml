@@ -155,4 +155,5 @@
     <string name="help_body">New to meditation, or want a quick refresher?</string>
     <string name="help_meditation">What is meditation?</string>
     <string name="help_tour">Take the app tour again</string>
+    <string name="profile_version">New Journey · Version %1$s</string>
 </resources>

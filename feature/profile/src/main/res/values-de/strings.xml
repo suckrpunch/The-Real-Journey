@@ -140,4 +140,5 @@
     <string name="help_body">Neu beim Meditieren, oder möchtest du es noch einmal nachlesen?</string>
     <string name="help_meditation">Was ist Meditation?</string>
     <string name="help_tour">App-Tour noch einmal ansehen</string>
+    <string name="profile_version">New Journey · Version %1$s</string>
 </resources>
